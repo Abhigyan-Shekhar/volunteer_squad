@@ -18,11 +18,11 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
   String _activeFilter = 'All Events';
   final _filters = ['All Events', 'Technology', 'Environment', 'Health', 'Education'];
 
-  // Temporary dummy image URLs for the cards
+  // Reliable placeholder images from picsum.photos
   final _images = [
-    'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=80', // nature/environment
-    'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80', // tech/education
-    'https://images.unsplash.com/photo-1578356614457-3f3316e6d76d?w=600&q=80', // health/blood
+    'https://picsum.photos/seed/nature1/600/400',
+    'https://picsum.photos/seed/tech2/600/400',
+    'https://picsum.photos/seed/community3/600/400',
   ];
 
   @override
@@ -254,6 +254,12 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                                       height: 140,
                                       width: double.infinity,
                                       fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) => Container(
+                                        height: 140,
+                                        width: double.infinity,
+                                        color: AppColors.surfaceAlt,
+                                        child: const Icon(Icons.image_not_supported_rounded, color: AppColors.textMuted, size: 32),
+                                      ),
                                     ),
                                   ),
                                   // Gradient Overlay

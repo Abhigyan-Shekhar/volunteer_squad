@@ -71,7 +71,14 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.network(widget.imageUrl, fit: BoxFit.cover),
+                      Image.network(
+                        widget.imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          color: AppColors.surfaceAlt,
+                          child: const Icon(Icons.image_not_supported_rounded, color: AppColors.textMuted, size: 48),
+                        ),
+                      ),
                       Container(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
