@@ -62,25 +62,28 @@ class _MainNavigatorState extends State<MainNavigator> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: selected ? AppColors.accentDim : Colors.transparent,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            selected ? tab.activeIcon : tab.icon,
-                            color: selected ? AppColors.accent : AppColors.textMuted,
-                            size: 22,
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: selected ? AppColors.primary : Colors.transparent,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(
+                              selected ? tab.activeIcon : tab.icon,
+                              color: selected ? Colors.white : AppColors.textMuted,
+                              size: 22,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             tab.label,
                             style: TextStyle(
                               fontSize: 10,
-                              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                              color: selected ? AppColors.accent : AppColors.textMuted,
+                              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                              color: selected ? AppColors.textPrimary : AppColors.textMuted,
                             ),
                           ),
                         ],

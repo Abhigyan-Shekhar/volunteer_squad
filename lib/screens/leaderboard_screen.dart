@@ -45,7 +45,7 @@ class LeaderboardScreen extends StatelessWidget {
                     .snapshots(),
                 builder: (ctx, snap) {
                   if (snap.connectionState == ConnectionState.waiting) {
-                    return const Center(child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2));
+                    return const Center(child: CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2));
                   }
                   final docs = snap.data?.docs ?? [];
                   if (docs.isEmpty) {
@@ -65,9 +65,9 @@ class LeaderboardScreen extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                           decoration: BoxDecoration(
-                            color: isMe ? AppColors.accentDim : AppColors.surface,
+                            color: isMe ? AppColors.primary.withOpacity(0.15) : AppColors.surface,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: isMe ? AppColors.accent.withOpacity(0.4) : AppColors.border),
+                            border: Border.all(color: isMe ? AppColors.primary.withOpacity(0.4) : AppColors.border),
                           ),
                           child: Row(
                             children: [
@@ -87,19 +87,19 @@ class LeaderboardScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
-                                    color: isMe ? AppColors.accent : AppColors.textPrimary,
+                                    color: isMe ? AppColors.primary : AppColors.textPrimary,
                                   ),
                                 ),
                               ),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                                 decoration: BoxDecoration(
-                                  color: AppColors.accentDim,
+                                  color: AppColors.primary.withOpacity(0.15),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
                                   '$hours hrs',
-                                  style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.w700, fontSize: 13),
+                                  style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 13),
                                 ),
                               ),
                             ],

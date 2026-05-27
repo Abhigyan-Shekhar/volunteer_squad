@@ -92,14 +92,14 @@ class ImpactDashboardScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text('Current tier: $currentTierLabel',
-                            style: const TextStyle(color: AppColors.accent, fontSize: 13, fontWeight: FontWeight.w600)),
+                            style: const TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 20),
                         ClipRRect(
                           borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
                             value: tierProgress,
                             backgroundColor: AppColors.surfaceAlt,
-                            color: AppColors.accent,
+                            color: AppColors.primary,
                             minHeight: 6,
                           ),
                         ).animate().fade(duration: 500.ms, delay: 200.ms),
@@ -139,10 +139,10 @@ class ImpactDashboardScreen extends StatelessWidget {
                       return Container(
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: unlocked ? AppColors.accentDim : AppColors.surface,
+                          color: unlocked ? AppColors.primary.withOpacity(0.15) : AppColors.surface,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: unlocked ? AppColors.accent.withOpacity(0.35) : AppColors.border,
+                            color: unlocked ? AppColors.primary.withOpacity(0.35) : AppColors.border,
                           ),
                         ),
                         child: Column(
@@ -150,7 +150,7 @@ class ImpactDashboardScreen extends StatelessWidget {
                           children: [
                             Icon(badge['icon'] as IconData,
                               size: 30,
-                              color: unlocked ? AppColors.accent : AppColors.textMuted,
+                              color: unlocked ? AppColors.primary : AppColors.textMuted,
                             ),
                             const SizedBox(height: 10),
                             Text(badge['title'] as String,
@@ -162,7 +162,7 @@ class ImpactDashboardScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text('${badge['hours']}h',
-                              style: TextStyle(fontSize: 11, color: unlocked ? AppColors.accent : AppColors.textMuted),
+                              style: TextStyle(fontSize: 11, color: unlocked ? AppColors.primary : AppColors.textMuted),
                             ),
                           ],
                         ),

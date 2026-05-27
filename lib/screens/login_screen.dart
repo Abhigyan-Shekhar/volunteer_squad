@@ -87,11 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    color: AppColors.accentDim,
+                    color: AppColors.primary.withOpacity(0.15),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.accent.withOpacity(0.4)),
+                    border: Border.all(color: AppColors.primary.withOpacity(0.4)),
                   ),
-                  child: const Icon(Icons.volunteer_activism_outlined, color: AppColors.accent, size: 28),
+                  child: const Icon(Icons.volunteer_activism_outlined, color: AppColors.primary, size: 28),
                 ).animate().fade(duration: 400.ms).slideY(begin: 0.2, end: 0),
 
                 const SizedBox(height: 32),
@@ -161,12 +161,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: OutlinedButton(
                           onPressed: _loadingSignUp ? null : () => _submit(true),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.accent,
-                            side: const BorderSide(color: AppColors.accent),
+                            foregroundColor: AppColors.primary,
+                            side: const BorderSide(color: AppColors.primary),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
                           child: _loadingSignUp
-                              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accent))
+                              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary))
                               : const Text('Create Account', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                         ),
                       ).animate().fade(duration: 400.ms, delay: 260.ms).slideY(begin: 0.1, end: 0),

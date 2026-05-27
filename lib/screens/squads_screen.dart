@@ -88,7 +88,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                   ),
                   Container(
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(color: AppColors.accentDim, borderRadius: BorderRadius.circular(10)),
+                    decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.15), borderRadius: BorderRadius.circular(10)),
                     child: const Icon(Icons.circle, color: AppColors.success, size: 10),
                   ),
                 ],
@@ -129,7 +129,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                           duration: const Duration(milliseconds: 200),
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           decoration: BoxDecoration(
-                            color: selected ? AppColors.accent : AppColors.surface,
+                            color: selected ? AppColors.primary : AppColors.surface,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: selected ? Colors.transparent : AppColors.border),
                           ),
@@ -163,7 +163,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                     .snapshots(),
                 builder: (ctx, snap) {
                   if (snap.connectionState == ConnectionState.waiting) {
-                    return const Center(child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2));
+                    return const Center(child: CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2));
                   }
                   final docs = snap.data?.docs ?? [];
                   if (docs.isEmpty) {
@@ -205,7 +205,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                                 decoration: BoxDecoration(
-                                  color: isMe ? AppColors.accent : AppColors.surface,
+                                  color: isMe ? AppColors.primary : AppColors.surface,
                                   borderRadius: BorderRadius.circular(16).copyWith(
                                     bottomRight: isMe ? const Radius.circular(4) : const Radius.circular(16),
                                     bottomLeft:  isMe ? const Radius.circular(16) : const Radius.circular(4),
@@ -251,7 +251,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.border)),
                         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.border)),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.accent)),
+                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppColors.primary)),
                       ),
                     ),
                   ),
@@ -262,7 +262,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                       duration: const Duration(milliseconds: 150),
                       width: 44, height: 44,
                       decoration: BoxDecoration(
-                        color: AppColors.accent,
+                        color: AppColors.primary,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: _sending

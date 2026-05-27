@@ -57,7 +57,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: const Text('Add', style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.w700)),
+            child: const Text('Add', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -109,14 +109,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           width: 72,
                           height: 72,
                           decoration: BoxDecoration(
-                            color: AppColors.accentDim,
+                            color: AppColors.primary.withOpacity(0.15),
                             shape: BoxShape.circle,
-                            border: Border.all(color: AppColors.accent.withOpacity(0.3), width: 2),
+                            border: Border.all(color: AppColors.primary.withOpacity(0.3), width: 2),
                           ),
                           child: Center(
                             child: Text(
                               displayName.substring(0, 1).toUpperCase(),
-                              style: const TextStyle(color: AppColors.accent, fontSize: 28, fontWeight: FontWeight.w700),
+                              style: const TextStyle(color: AppColors.primary, fontSize: 28, fontWeight: FontWeight.w700),
                             ),
                           ),
                         ).animate().scale(duration: 500.ms, curve: Curves.easeOutBack),
@@ -149,8 +149,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       icon: const Icon(Icons.add_circle_outline, size: 18),
                       label: const Text('Log Volunteer Hours', style: TextStyle(fontWeight: FontWeight.w600)),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.accent,
-                        side: const BorderSide(color: AppColors.accent),
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primary),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                     ),

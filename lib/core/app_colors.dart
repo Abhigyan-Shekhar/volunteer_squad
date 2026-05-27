@@ -1,25 +1,27 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Background layers
-  static const Color bg         = Color(0xFF0D0D0F);
-  static const Color surface    = Color(0xFF1A1A1F);
-  static const Color surfaceAlt = Color(0xFF222228);
-  static const Color border     = Color(0xFF2C2C35);
+  AppColors._();
 
-  // Text
-  static const Color textPrimary   = Color(0xFFE8E8EE);
-  static const Color textSecondary = Color(0xFF8888A0);
-  static const Color textMuted     = Color(0xFF55555F);
+  // Backgrounds
+  static const Color bg = Color(0xFF121016);
+  static const Color surface = Color(0xFF1D1B24);
+  static const Color surfaceAlt = Color(0xFF282533);
 
-  // Accent – a clean indigo-blue
-  static const Color accent       = Color(0xFF6366F1);
-  static const Color accentLight  = Color(0xFF818CF8);
-  static const Color accentDim    = Color(0x266366F1); // 15% opacity
+  // Accents (Vivid Aura)
+  static const Color primary = Color(0xFF8B5CF6);
+  static const Color secondary = Color(0xFF6366F1);
+  static const Color tertiary = Color(0xFFE9D5FF);
 
-  // Semantic
-  static const Color success  = Color(0xFF22C55E);
-  static const Color warning  = Color(0xFFFACC15);
-  static const Color danger   = Color(0xFFEF4444);
-  static const Color dangerDim = Color(0x1AEF4444);
+  // Typography
+  static const Color textPrimary = Color(0xFFFFFFFF);
+  static const Color textSecondary = Color(0xFFE9D5FF); // Using Tertiary for secondary text for vivid feel
+  static const Color textMuted = Color(0xFF7A7580); // Neutral
+
+  // UI elements
+  static const Color border = Color(0xFF282533); // Same as surfaceAlt
+
+  // Status
+  static const Color success = Color(0xFF34D399); // Keeping standard success
+  static const Color danger = Color(0xFFF87171);  // Keeping standard danger
 }

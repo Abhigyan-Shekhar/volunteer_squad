@@ -22,8 +22,8 @@ class VolunteerSquadApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: AppColors.bg,
         colorScheme: const ColorScheme.dark(
-          primary: AppColors.accent,
-          secondary: AppColors.accentLight,
+          primary: AppColors.primary,
+          secondary: AppColors.primaryLight,
           surface: AppColors.surface,
         ),
         textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
