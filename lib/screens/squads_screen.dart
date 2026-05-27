@@ -16,7 +16,6 @@ class _SquadsScreenState extends State<SquadsScreen> {
   final _fs           = FirebaseFirestore.instance;
   final _auth         = FirebaseAuth.instance;
 
-  final List<String> _channels = ['General', 'Tech for Good', 'Urban Farm'];
   String _active = 'General';
   bool _sending = false;
 
@@ -36,7 +35,6 @@ class _SquadsScreenState extends State<SquadsScreen> {
     final user = _auth.currentUser;
     String displayName = user?.displayName ?? user?.email?.split('@').first ?? 'Volunteer';
 
-    // Also pull name from users collection if available
     if (user != null) {
       final doc = await _fs.collection('users').doc(user.uid).get();
       if (doc.exists) displayName = doc.data()?['name'] ?? displayName;
@@ -84,7 +82,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                       children: [
                         Text('Squads', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: AppColors.textPrimary, letterSpacing: -0.5)),
                         SizedBox(height: 2),
-                        Text('Chat with fellow volunteers', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+                        Text('Chat with your event squads', style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                       ],
                     ),
                   ),
@@ -99,38 +97,55 @@ class _SquadsScreenState extends State<SquadsScreen> {
 
             const SizedBox(height: 14),
 
-            // Channel tabs
+            // Dynamic Channel Tabs
             SizedBox(
               height: 36,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                itemCount: _channels.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (_, i) {
-                  final ch       = _channels[i];
-                  final selected = ch == _active;
-                  return GestureDetector(
-                    onTap: () => setState(() => _active = ch),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      decoration: BoxDecoration(
-                        color: selected ? AppColors.accent : AppColors.surface,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: selected ? Colors.transparent : AppColors.border),
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        '# $ch',
-                        style: TextStyle(
-                          fontSize: 13, fontWeight: FontWeight.w600,
-                          color: selected ? Colors.white : AppColors.textSecondary,
+              child: StreamBuilder<QuerySnapshot>(
+                stream: _fs.collection('events')
+                    .where('joinedUids', arrayContains: myUid)
+                    .snapshots(),
+                builder: (context, snapshot) {
+                  List<String> channels = ['General'];
+                  if (snapshot.hasData) {
+                    for (var doc in snapshot.data!.docs) {
+                      final data = doc.data() as Map<String, dynamic>;
+                      if (data['title'] != null) {
+                        channels.add(data['title']);
+                      }
+                    }
+                  }
+                  
+                  return ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    itemCount: channels.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 8),
+                    itemBuilder: (_, i) {
+                      final ch       = channels[i];
+                      final selected = ch == _active;
+                      return GestureDetector(
+                        onTap: () => setState(() => _active = ch),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          decoration: BoxDecoration(
+                            color: selected ? AppColors.accent : AppColors.surface,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: selected ? Colors.transparent : AppColors.border),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '# $ch',
+                            style: TextStyle(
+                              fontSize: 13, fontWeight: FontWeight.w600,
+                              color: selected ? Colors.white : AppColors.textSecondary,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   );
-                },
+                }
               ),
             ).animate().fade(duration: 400.ms, delay: 80.ms),
 
@@ -160,7 +175,7 @@ class _SquadsScreenState extends State<SquadsScreen> {
                           const SizedBox(height: 12),
                           Text('No messages in #$_active yet.', style: const TextStyle(color: AppColors.textSecondary, fontSize: 14)),
                           const SizedBox(height: 4),
-                          const Text('Say hello!', style: TextStyle(color: AppColors.textMuted, fontSize: 13)),
+                          const Text('Say hello to your squad!', style: TextStyle(color: AppColors.textMuted, fontSize: 13)),
                         ],
                       ).animate().fade(duration: 400.ms),
                     );

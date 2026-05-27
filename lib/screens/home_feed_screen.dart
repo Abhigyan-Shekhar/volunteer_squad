@@ -77,6 +77,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                       'description': descCtrl.text.trim().isNotEmpty ? descCtrl.text.trim() : 'No description.',
                       'slotsTotal':  int.tryParse(slotsCtrl.text) ?? 10,
                       'slotsFilled': 0,
+                      'joinedUids':  [],
                       'date':        'Just now',
                       'iconCode':    Icons.star_border_outlined.codePoint,
                       'createdBy':   _auth.currentUser?.uid ?? '',
@@ -95,13 +96,19 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
 
   Future<void> _joinEvent(String docId, int filled, int total) async {
     if (filled >= total) return;
+    final myUid = _auth.currentUser?.uid;
+    if (myUid == null) return;
+    
     await _fs.collection('events').doc(docId).update({
       'slotsFilled': FieldValue.increment(1),
+      'joinedUids': FieldValue.arrayUnion([myUid]),
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final myUid = _auth.currentUser?.uid ?? '';
+
     return Scaffold(
       backgroundColor: AppColors.bg,
       floatingActionButton: FloatingActionButton.extended(
@@ -155,7 +162,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                     return const Center(child: CircularProgressIndicator(color: AppColors.accent, strokeWidth: 2));
                   }
                   if (snap.hasError) {
-                    return Center(child: Text('Error loading events', style: const TextStyle(color: AppColors.textSecondary)));
+                    return const Center(child: Text('Error loading events', style: TextStyle(color: AppColors.textSecondary)));
                   }
                   final docs = snap.data?.docs ?? [];
                   if (docs.isEmpty) {
@@ -180,6 +187,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                       final data = doc.data() as Map<String, dynamic>;
                       final total  = (data['slotsTotal']  as num?)?.toInt() ?? 10;
                       final filled = (data['slotsFilled'] as num?)?.toInt() ?? 0;
+                      final joined = (data['joinedUids'] as List<dynamic>?)?.contains(myUid) ?? false;
                       final full   = filled >= total;
                       final pct    = total > 0 ? (filled / total).clamp(0.0, 1.0) : 0.0;
 
@@ -195,12 +203,12 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(10),
                                     decoration: BoxDecoration(
-                                      color: AppColors.accentDim,
+                                      color: joined ? AppColors.success.withOpacity(0.15) : AppColors.accentDim,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Icon(
                                       IconData(data['iconCode'] ?? Icons.event.codePoint, fontFamily: 'MaterialIcons'),
-                                      color: AppColors.accent, size: 20,
+                                      color: joined ? AppColors.success : AppColors.accent, size: 20,
                                     ),
                                   ),
                                   const SizedBox(width: 14),
@@ -216,7 +224,16 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                                       ],
                                     ),
                                   ),
-                                  if (full)
+                                  if (joined)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.success.withOpacity(0.15),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: const Text('Registered', style: TextStyle(color: AppColors.success, fontSize: 11, fontWeight: FontWeight.w600)),
+                                    )
+                                  else if (full)
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                       decoration: BoxDecoration(
@@ -236,7 +253,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text('$filled / $total volunteers',
-                                    style: const TextStyle(color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w600)),
+                                    style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
                                   Text('${(pct * 100).toInt()}%',
                                     style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
                                 ],
@@ -247,7 +264,7 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                                 child: LinearProgressIndicator(
                                   value: pct,
                                   backgroundColor: AppColors.surfaceAlt,
-                                  color: full ? AppColors.danger : AppColors.accent,
+                                  color: joined ? AppColors.success : (full ? AppColors.danger : AppColors.accent),
                                   minHeight: 4,
                                 ),
                               ),
@@ -256,17 +273,17 @@ class _HomeFeedScreenState extends State<HomeFeedScreen> {
                                 width: double.infinity,
                                 height: 40,
                                 child: ElevatedButton(
-                                  onPressed: full ? null : () => _joinEvent(doc.id, filled, total),
+                                  onPressed: (full || joined) ? null : () => _joinEvent(doc.id, filled, total),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: AppColors.accent,
-                                    disabledBackgroundColor: AppColors.surfaceAlt,
+                                    disabledBackgroundColor: joined ? AppColors.success.withOpacity(0.2) : AppColors.surfaceAlt,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   ),
                                   child: Text(
-                                    full ? 'Event Full' : 'Join Event',
+                                    joined ? 'Registered' : (full ? 'Event Full' : 'Join Event'),
                                     style: TextStyle(
-                                      color: full ? AppColors.textMuted : Colors.white,
+                                      color: joined ? AppColors.success : (full ? AppColors.textMuted : Colors.white),
                                       fontWeight: FontWeight.w600, fontSize: 13,
                                     ),
                                   ),

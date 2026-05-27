@@ -15,8 +15,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
-  bool _loading = false;
-  bool _isSignUp = false;
+  bool _loadingSignIn = false;
+  bool _loadingSignUp = false;
   String? _error;
 
   @override
@@ -26,10 +26,13 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _submit() async {
-    setState(() { _loading = true; _error = null; });
+  Future<void> _submit(bool isSignUp) async {
+    setState(() {
+      isSignUp ? _loadingSignUp = true : _loadingSignIn = true;
+      _error = null;
+    });
     try {
-      if (_isSignUp) {
+      if (isSignUp) {
         await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: _emailCtrl.text.trim(),
           password: _passCtrl.text.trim(),
@@ -48,7 +51,12 @@ class _LoginScreenState extends State<LoginScreen> {
     } on FirebaseAuthException catch (e) {
       setState(() => _error = _friendlyError(e.code));
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _loadingSignUp = false;
+          _loadingSignIn = false;
+        });
+      }
     }
   }
 
@@ -89,14 +97,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 32),
 
                 // Title
-                Text(
-                  _isSignUp ? 'Create account' : 'Welcome back',
-                  style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.textPrimary, letterSpacing: -0.5),
+                const Text(
+                  'Welcome to Squad',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, color: AppColors.textPrimary, letterSpacing: -0.5),
                 ).animate().fade(duration: 400.ms, delay: 80.ms).slideY(begin: 0.2, end: 0),
                 const SizedBox(height: 8),
-                Text(
-                  _isSignUp ? 'Join thousands of volunteers making a difference.' : 'Sign in to continue your journey.',
-                  style: const TextStyle(fontSize: 15, color: AppColors.textSecondary, height: 1.5),
+                const Text(
+                  'Sign in or create an account to start volunteering.',
+                  style: TextStyle(fontSize: 15, color: AppColors.textSecondary, height: 1.5),
                 ).animate().fade(duration: 400.ms, delay: 120.ms),
 
                 const SizedBox(height: 40),
@@ -137,31 +145,34 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 const SizedBox(height: 28),
 
-                AppButton(
-                  label: _isSignUp ? 'Create Account' : 'Sign In',
-                  onPressed: _submit,
-                  loading: _loading,
-                ).animate().fade(duration: 400.ms, delay: 240.ms).slideY(begin: 0.1, end: 0),
-
-                const SizedBox(height: 24),
-
-                // Toggle sign in / sign up
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      _isSignUp ? 'Already have an account? ' : "Don't have an account? ",
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
+                    Expanded(
+                      child: AppButton(
+                        label: 'Sign In',
+                        onPressed: () => _submit(false),
+                        loading: _loadingSignIn,
+                      ).animate().fade(duration: 400.ms, delay: 240.ms).slideY(begin: 0.1, end: 0),
                     ),
-                    GestureDetector(
-                      onTap: () => setState(() { _isSignUp = !_isSignUp; _error = null; }),
-                      child: Text(
-                        _isSignUp ? 'Sign In' : 'Sign Up',
-                        style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.w600, fontSize: 14),
-                      ),
-                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: SizedBox(
+                        height: 52,
+                        child: OutlinedButton(
+                          onPressed: _loadingSignUp ? null : () => _submit(true),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.accent,
+                            side: const BorderSide(color: AppColors.accent),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          ),
+                          child: _loadingSignUp
+                              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.accent))
+                              : const Text('Create Account', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                        ),
+                      ).animate().fade(duration: 400.ms, delay: 260.ms).slideY(begin: 0.1, end: 0),
+                    )
                   ],
-                ).animate().fade(duration: 400.ms, delay: 280.ms),
+                ),
               ],
             ),
           ),
